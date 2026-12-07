@@ -1590,7 +1590,7 @@
   "ui.settings.ai.baseUrlAria": "Base URL",
   "ui.settings.ai.baseUrlHintCustom": "Used for custom OpenAI-compatible servers.",
   "ui.settings.ai.baseUrlHintLocal": "Start the {provider} server first. When active, available models populate above.",
-  "ui.settings.ai.baseUrlInsecure": "Use an https:// address. Plain http:// is only allowed for localhost or 127.0.0.1 on ports {ports}.",
+  "ui.settings.ai.baseUrlInsecure": "Use an https:// address. Plain http:// is only allowed for localhost or 127.0.0.1, on any port.",
   "ui.settings.ai.desc": "Bring your own provider key",
   "ui.settings.ai.model": "Model",
   "ui.settings.ai.modelAria": "Model",
