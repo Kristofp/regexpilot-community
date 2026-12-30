@@ -22,6 +22,6 @@ labels: bug
 
 - RegexPilot version:
 - macOS version:
-- Flavor selected (if relevant):
+- Programming language selected (if relevant):
 
 ## Screenshots or logs

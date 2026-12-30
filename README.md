@@ -2,195 +2,88 @@
 
 # RegexPilot
 
-**A visual regex builder for macOS that runs your pattern on the real engine.**
+**A visual regex editor, builder and tester for Mac that runs your pattern on the real engine.**
 
-[Website](https://regexpilot.com) · [Download](https://regexpilot.com/download) · [Mac App Store](https://apps.apple.com/us/app/regexpilot/id6764146125?platform=mac) · [VS Code extension](https://marketplace.visualstudio.com/items?itemName=regexpilot.regexpilot-vscode)
+[Website](https://regexpilot.com) · [Download](https://regexpilot.com/download) · [Try it in your browser](https://regexpilot.com/#demo) · [Regex tutorial](https://regexpilot.com/learn) · [VS Code extension](https://marketplace.visualstudio.com/items?itemName=regexpilot.regexpilot-2)
 
 </div>
 
-<img src="https://regexpilot.com/demo-preview.png" alt="RegexPilot editing a regular expression as a railroad diagram, with live match results" width="100%">
+<img src="pictures/app.png" alt="RegexPilot with a date pattern as a railroad diagram; the debugger shows where a test fails" width="100%">
 
 ---
 
 ## What is this repository?
 
-RegexPilot's application source is **proprietary and closed-source** — it
-isn't in this repo. This repository is the app's **public face**: the issue
-tracker, and the two things that genuinely are open — bundled color
-**themes** and **translations** — published as plain data under an MIT
-license (see [License](#license) below).
-
-If you're looking for the app itself: [download it](https://regexpilot.com/download),
-get it from the [Mac App Store](https://apps.apple.com/us/app/regexpilot/id6764146125?platform=mac),
-or `brew install --cask kristofp/regexpilot/regexpilot`.
+RegexPilot's source is **closed** and isn't in this repository. Here you find the issue tracker, and two things that
+are open: the color **themes** and the **translations**, as plain data under an MIT license (see [License](#license)).
 
 ## What RegexPilot does
 
-RegexPilot turns a regular expression into a **railroad diagram you can edit
-directly** — drag blocks from a palette, connect them on a track, and read a
-plain-English explanation of every part as you work.
+It turns a regular expression into a **railroad diagram you can edit**. Drag blocks onto a track or paste a pattern, and
+read in plain words what every part does.
 
-### Why it's different
+- **Real engines.** Your pattern runs on the engine your language uses, for all 21 languages. They are inside the app,
+  so there is nothing else to install. [Every engine and its version](https://regexpilot.com/engines)
+- **Testing.** Matches and groups light up while you type. Keep unit tests with a pattern, and see why one fails.
+- **Step-through debugger.** Watch the match move through your text, step by step.
+- **Build from examples, simplify and compare patterns.**
+- **AI support.** Use your own API key, or a model on your own computer. Your AI apps can also work in RegexPilot
+  through MCP.
+- **Code** for all 21 languages, and the drawing as PNG or SVG.
+- **Private.** No account, no tracking, and it works offline.
 
-Most regex tools test your pattern with JavaScript and hope it behaves the
-same in the language you actually ship. RegexPilot runs the pattern through
-**the real engine for your target language**, bundled in the app for all 21
-flavors — nothing else to install. Dart runs on JavaScriptCore (Dart's `RegExp`
-is a port of V8's Irregexp) and Elixir on PCRE2 (what Erlang's `:re` wraps); if
-you have Dart or Elixir installed, RegexPilot uses that runtime instead:
+The languages: JavaScript, TypeScript, Python, Java, C#, PHP, Go, Rust, Swift, Kotlin, Ruby, PostgreSQL, MySQL, Shell, R,
+Dart, Scala, Perl, Elixir, Groovy and Clojure.
 
-| Flavor                                            | Engine                                                                                                                                                 |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| JavaScript / TypeScript                           | JavaScriptCore (the engine Safari runs), with `regress` (a pure-Rust ES2018 engine) as an automatic fallback if the system framework is unreachable    |
-| Python                                            | CPython (`re` and `regex`)                                                                                                                             |
-| Java, Kotlin, Scala, Groovy, Clojure (JVM family) | `java.util.regex` via GraalVM native-image                                                                                                             |
-| Ruby                                              | Onigmo, statically linked                                                                                                                              |
-| C#                                                | .NET                                                                                                                                                   |
-| PHP                                               | PCRE2 via static-php-cli                                                                                                                               |
-| Go                                                | Go's stdlib `regexp` (RE2, no backtracking)                                                                                                            |
-| Rust                                              | the `regex` crate (RE2-family, default) or `fancy-regex` (backtracking, selectable — for lookaround/backreferences)                                    |
-| Swift                                             | `NSRegularExpression` (ICU regex)                                                                                                                      |
-| PostgreSQL                                        | PostgreSQL's own Spencer ARE engine, statically linked                                                                                                 |
-| MySQL                                             | ICU                                                                                                                                                    |
-| Perl                                              | Bundled miniperl                                                                                                                                       |
-| Dart                                              | JavaScriptCore, bundled — Dart's `RegExp` is a port of V8's Irregexp; your own Dart SDK is used instead when one is installed                          |
-| Elixir                                            | PCRE2, bundled — the library Erlang's `:re` wraps; your own Elixir install is used instead when there is one                                           |
-| R                                                 | base R's TRE engine by default (POSIX, no lookaround), or PCRE2 (`perl=TRUE`) when selected — both bundled and run inside the app, no R install needed |
-| Shell                                             | Bundled TRE, statically linked (POSIX BRE/ERE) — not BSD or GNU grep/sed/awk, which the sandboxed app cannot execute                                   |
+The app speaks English, Dutch, French and German.
 
-**21 flavors in total:** JavaScript, TypeScript, Python, Java, C#, PHP, Go,
-Rust, Swift, Kotlin, Ruby, PostgreSQL, MySQL, Shell, R, Dart, Scala, Perl,
-Elixir, Groovy, Clojure.
+## Price
 
-### Other things it does
-
-- **AI-assisted generation** — describe a pattern in plain English and get a
-  working draft. Bring your own API key (OpenAI, Claude, Gemini, DeepSeek,
-  Qwen, Mistral, Groq, OpenRouter, xAI), point it at any custom
-  OpenAI-compatible endpoint, or run fully offline with LM Studio, Ollama,
-  llama.cpp or LocalAI.
-- **Voice dictation** — on-device, via a bundled Whisper model; pick one of
-  29 languages or let it detect the language per recording.
-- **Live testing** — paste sample text; matches and capture groups highlight
-  as you type, in both match and replace modes.
-- **Pattern library** — curated patterns plus folders, tags, search, import
-  and export.
-- **Code generation** — copy your pattern as ready-to-paste code across all
-  21 supported flavors.
-- **Editor integration** — the [VS Code extension](#vs-code-extension) opens
-  a selected regex literal in the app and can sync edits back to your file.
-- **Color themes** — a bundled set of community-style themes (Dracula,
-  Catppuccin, Nord, Tokyo Night, Gruvbox, Solarized, GitHub, Rosé Pine, One,
-  Ayu, Everforest, Kanagawa, Night Owl, Tomorrow, plus the default), all
-  free, with import/export for your own — see [Themes](#themes) below.
-- **Localization** — English, Dutch, French, German in the shipping app; see
-  [Translations](#translations) below for how the strings behind that are
-  published and how to contribute one.
-- **Privacy by construction** — no accounts, no telemetry, no analytics.
-  Nothing is reported to a server on its own; creating a share link is
-  always a deliberate action, never automatic.
-
-## Free vs. licensed
-
-RegexPilot is a **one-time purchase**, not a subscription.
-
-**Free, forever:**
-
-- The full visual builder — canvas, drag-and-drop, inspector
-- JavaScript and TypeScript flavors only
-- Match/replace testing
-- Pattern library (local, with no limit on how many patterns you save)
-- Every bundled theme, plus theme import/export
-- Export to JSON
-
-**€19 one-time license** (v1.x license holders get 50% off the v2 upgrade) unlocks:
-
-- All 21 flavors, with their authentic engines, all bundled
-- AI-assisted regex generation (bring your own API key — AI is not available
-  on the free tier, with or without your own key)
-- All export formats: PNG/SVG, SnippetsLab, VS Code, and code generation for
-  the 19 flavors beyond JavaScript/TypeScript (JS/TS code generation is free)
-
-**30-day free trial** of everything above starts the first time you select a
-non-JavaScript flavor — no signup, no credit card. After the trial, the app
-reverts to the free tier; your non-JS library patterns stay visible but
-become read-only until you unlock.
-
-There is no hosted-AI subscription and no free-tier AI: AI generation is
-entirely bring-your-own-key, and it's one of the things the trial/license
-unlocks alongside the other 19 flavors.
-
-## Privacy
-
-RegexPilot reports nothing to a server on its own. There's no telemetry and
-no analytics. The only network requests the app makes are ones you
-explicitly trigger: an AI call using your own API key, or creating a share
-link. License validation happens locally against a signed token.
+JavaScript and TypeScript are free. All 21 languages and everything else are free for 30 days, then **€19 once**.
+There is no subscription.
 
 ## Download
 
-Every release is published on this repo's
-[Releases page](https://github.com/Kristofp/regexpilot-community/releases/latest),
-built and uploaded by the same release run that ships the app:
+RegexPilot 2 needs a Mac with Apple silicon (M1 or later) and macOS 14 or later.
 
-- **App (DMG):** [RegexPilot-universal.dmg](https://github.com/Kristofp/regexpilot-community/releases/latest/download/RegexPilot-universal.dmg)
-  — universal binary (Apple Silicon + Intel), signed and notarized.
-- **All themes:** [regexpilot-themes.zip](https://github.com/Kristofp/regexpilot-community/releases/latest/download/regexpilot-themes.zip)
-- **All translations:** [regexpilot-translations.zip](https://github.com/Kristofp/regexpilot-community/releases/latest/download/regexpilot-translations.zip)
-- **Mac App Store:** [apps.apple.com/us/app/regexpilot](https://apps.apple.com/us/app/regexpilot/id6764146125?platform=mac)
-  — same app; Apple handles payment and updates.
-- **Homebrew:**
+- [Download for Mac](https://regexpilot.com/download), signed and notarized by Apple
+- With Homebrew:
 
   ```sh
-  brew install --cask kristofp/regexpilot/regexpilot
+  brew install --cask kristofp/regexpilot/regexpilot-2
   ```
 
-**Requirements:** macOS 14 (Sonoma) or later.
+**Version 1** also runs on Intel Macs. It stays on the
+[Releases page](https://github.com/Kristofp/regexpilot-community/releases/tag/v1.5.2). A license for version 1 does not
+unlock version 2. See [Coming from version 1](https://regexpilot.com/help/from-version-1).
 
 ## VS Code extension
 
-Select a regex in your editor and send it to the app — right-click **Open in
-RegexPilot**, or use the CodeLens shown above a detected regex literal. Pick
-**Edit in RegexPilot** instead and the two stay in sync: rebuild the pattern
-on the canvas and the edit lands back in your file.
+Hover over a regular expression to see it as a drawing, with what it matches in plain words. That needs no app and no
+account. With the app you can also edit a pattern there and see your file change.
 
-Install from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=regexpilot.regexpilot-vscode)
-(one-click install and auto-update).
+Install [RegexPilot 2](https://marketplace.visualstudio.com/items?itemName=regexpilot.regexpilot-2) from the Marketplace.
 
-## Reporting a bug or requesting a feature
+## Reporting a bug or asking for a feature
 
-This repo hosts the **public issue tracker**. The app's source is private;
-this exists so bugs and feature requests are visible and trackable.
+- [Report a bug](https://github.com/Kristofp/regexpilot-community/issues/new?template=bug_report.md)
+- [Ask for a feature](https://github.com/Kristofp/regexpilot-community/issues/new?template=feature_request.md)
 
-- [Open a bug report](https://github.com/Kristofp/regexpilot-community/issues/new?template=bug_report.md)
-- [Open a feature request](https://github.com/Kristofp/regexpilot-community/issues/new?template=feature_request.md)
-- Or start from the [issue chooser](https://github.com/Kristofp/regexpilot-community/issues/new/choose)
+Please search the existing issues first. Tell us your version (RegexPilot menu → About RegexPilot), your macOS version,
+the programming language you had chosen, and the steps to see the problem.
 
-Please include your RegexPilot version (RegexPilot menu → About RegexPilot),
-macOS version, the regex flavor you were using (if relevant), and steps to
-reproduce. Search existing issues first. For urgent account or billing
-issues, email support@regexpilot.com instead of filing an issue.
+For a problem with your license or payment, write to support@regexpilot.com. Never put a license key in an issue.
 
 ## Themes
 
-[`themes/`](themes/) holds every bundled color theme as a ready-to-import
-JSON file — `<id>.json`, one per theme, generated straight from the app's
-own theme catalog by the same serializer "Settings → Appearance →
-Export…" uses, so the file you'd get from the app and the file published here
-are the same shape. See [`themes/README.md`](themes/README.md) for the full
-list. To use one, download a file and import it via Settings → Appearance →
-"Import…".
+[`themes/`](themes/) holds every color theme of the app as a file that you can change and import under Settings →
+Appearance. See [`themes/README.md`](themes/README.md) for the list.
 
 ## Translations
 
-[`translations/`](translations/) holds the app's UI strings for every
-shipping locale (English is the reference), plus a generated coverage table
-and a short guide for contributing a fix or a new translation — see
-[`translations/README.md`](translations/README.md). Short version:
-edit the JSON, keep `{placeholder}` tokens intact, and open a pull request
-or an issue with your changes attached. Contributions here are reviewed and
-merged into the app's bundled catalog by hand before they ship in a
-release — this repo isn't wired directly into the live app.
+[`translations/`](translations/) holds the texts of the app in every language it speaks.
+[`translations/README.md`](translations/README.md) tells how to improve one or add your own. We read every contribution
+before it goes into the app.
 
 ## License
 
